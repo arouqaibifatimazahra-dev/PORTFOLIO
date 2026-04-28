@@ -1,0 +1,458 @@
+/* ═══════════════════════════════════════════════════
+   AFZ PORTFOLIO — java.SCRIP
+   ═══════════════════════════════════════════════════ */
+
+// ── Default seed projects ──────────────────────────
+const SEED_PROJECTS = [
+  {
+    id: "p1",
+    title: "Personal Portfolio Website",
+    description: "A fully responsive personal portfolio built with HTML, CSS, and JavaScript featuring smooth animations and dark mode.",
+    image: "",
+    tech: ["HTML", "CSS", "JavaScript"],
+    category: "html",
+    demo: "#"
+  },
+  {
+    id: "p2",
+    title: "To-Do List App",
+    description: "A dynamic to-do list application with local storage persistence, task filtering, and priority management.",
+    image: "",
+    tech: ["JavaScript", "LocalStorage", "CSS"],
+    category: "js",
+    demo: "#"
+  },
+  {
+    id: "p3",
+    title: "E-Commerce UI",
+    description: "A modern e-commerce product page with cart functionality, product gallery, and responsive grid layout.",
+    image: "",
+    tech: ["HTML", "CSS", "JavaScript"],
+    category: "fullstack",
+    demo: "#"
+  }
+];
+
+// ── LocalStorage helpers ───────────────────────────
+function getProjects() {
+  const raw = localStorage.getItem("afz_projects");
+  if (!raw) {
+    localStorage.setItem("afz_projects", JSON.stringify(SEED_PROJECTS));
+    return SEED_PROJECTS;
+  }
+  return JSON.parse(raw);
+}
+
+// ── Theme ──────────────────────────────────────────
+const html = document.documentElement;
+const savedTheme = localStorage.getItem("afz_theme") || "light";
+html.setAttribute("data-theme", savedTheme);
+
+document.getElementById("themeToggle").addEventListener("click", () => {
+  const next = html.getAttribute("data-theme") === "light" ? "dark" : "light";
+  html.setAttribute("data-theme", next);
+  localStorage.setItem("afz_theme", next);
+});
+
+// ── Navbar scroll ──────────────────────────────────
+const navbar = document.getElementById("navbar");
+window.addEventListener("scroll", () => {
+  navbar.classList.toggle("scrolled", window.scrollY > 20);
+});
+
+// ── Mobile menu ────────────────────────────────────
+const burger = document.getElementById("burger");
+const mobileMenu = document.getElementById("mobileMenu");
+burger.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+mobileMenu.querySelectorAll("a").forEach(a =>
+  a.addEventListener("click", () => mobileMenu.classList.remove("open"))
+);
+
+// ── Reveal on scroll ──────────────────────────────
+const revealEls = document.querySelectorAll(".reveal");
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      e.target.style.transitionDelay = (i * 0.07) + "s";
+      e.target.classList.add("visible");
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => revealObs.observe(el));
+
+// ── Skill bar animation ────────────────────────────
+const skillFills = document.querySelectorAll(".skill-fill");
+const skillObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.width = e.target.dataset.w + "%";
+      skillObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+skillFills.forEach(el => skillObs.observe(el));
+
+// ── Render projects ────────────────────────────────
+function renderProjects(filter = "all") {
+  const grid = document.getElementById("projectsGrid");
+  const empty = document.getElementById("projectsEmpty");
+  const projects = getProjects();
+  const filtered = filter === "all" ? projects : projects.filter(p => p.category === filter);
+
+  grid.innerHTML = "";
+
+  if (filtered.length === 0) {
+    empty.classList.remove("hidden");
+    return;
+  }
+  empty.classList.add("hidden");
+
+  const EMOJIS = { html: "🎨", js: "⚡", fullstack: "🚀" };
+
+  filtered.forEach(p => {
+    const card = document.createElement("div");
+    card.className = "project-card";
+    card.dataset.cat = p.category;
+
+    const imgHtml = p.image
+      ? `<img src="${p.image}" alt="${p.title}" loading="lazy" />`
+      : `<div class="card-img-placeholder">${EMOJIS[p.category] || "💻"}</div>`;
+
+    const techTags = (p.tech || []).map(t => `<span class="tech-tag">${t}</span>`).join("");
+    const demoLink = p.demo && p.demo !== "#"
+      ? `<a class="card-link" href="${p.demo}" target="_blank" rel="noopener">Live Demo →</a>`
+      : "";
+
+    card.innerHTML = `
+      <div class="card-img">${imgHtml}</div>
+      <div class="card-body">
+        <h3 class="card-title">${p.title}</h3>
+        <p class="card-desc">${p.description}</p>
+        <div class="card-tech">${techTags}</div>
+        ${demoLink}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ── Filter buttons ─────────────────────────────────
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderProjects(btn.dataset.filter);
+  });
+});
+
+// ── Contact form validation ────────────────────────
+document.getElementById("contactForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  let valid = true;
+
+  const name = document.getElementById("cName").value.trim();
+  const email = document.getElementById("cEmail").value.trim();
+  const msg = document.getElementById("cMsg").value.trim();
+
+  document.getElementById("nameError").textContent =
+    name.length < 2 ? (valid = false, "Please enter your name.") : "";
+
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  document.getElementById("emailError").textContent =
+    !emailRe.test(email) ? (valid = false, "Please enter a valid email.") : "";
+
+  document.getElementById("msgError").textContent =
+    msg.length < 10 ? (valid = false, "Message must be at least 10 characters.") : "";
+
+  if (valid) {
+    const success = document.getElementById("formSuccess");
+    success.classList.remove("hidden");
+    this.reset();
+    setTimeout(() => success.classList.add("hidden"), 5000);
+  }
+});
+
+// ── Admin layer toggle ──
+function showAdminLayer() {
+  document.getElementById('adminLayer').classList.add('active');
+  document.body.style.overflow = 'hidden';
+  initAdmin();
+}
+function hideAdminLayer() {
+  document.getElementById('adminLayer').classList.remove('active');
+  document.body.style.overflow = '';
+  renderProjects();
+}
+
+// ── Admin link handlers ──
+document.getElementById("adminLink").addEventListener("click", e => { e.preventDefault(); showAdminLayer(); });
+document.getElementById("adminLinkMobile").addEventListener("click", e => { e.preventDefault(); showAdminLayer(); });
+if (document.getElementById("adminLinkEmpty")) {
+  document.getElementById("adminLinkEmpty").addEventListener("click", e => { e.preventDefault(); showAdminLayer(); });
+}
+
+// ═══════════════════════════════════════════════════
+// ADMIN FUNCTIONS
+// ═══════════════════════════════════════════════════
+
+function initAdmin() {
+  // ── Theme ──────────────────────────────────────────
+  const html = document.documentElement;
+  html.setAttribute("data-theme", localStorage.getItem("afz_theme") || "light");
+  document.getElementById("adminThemeToggle").addEventListener("click", () => {
+    const next = html.getAttribute("data-theme") === "light" ? "dark" : "light";
+    html.setAttribute("data-theme", next);
+    localStorage.setItem("afz_theme", next);
+    document.getElementById("adminThemeToggle").textContent = next === "dark" ? "☀️" : "🌙";
+  });
+
+  // ── Auth ───────────────────────────────────────────
+  const CREDS = { username: "admin", password: "admin123" };
+
+  function isLoggedIn() { return sessionStorage.getItem("afz_admin") === "true"; }
+
+  document.getElementById("loginForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const u = document.getElementById("lUser").value.trim();
+    const p = document.getElementById("lPass").value;
+    if (u === CREDS.username && p === CREDS.password) {
+      sessionStorage.setItem("afz_admin", "true");
+      showDashboard();
+    } else {
+      document.getElementById("loginError").classList.remove("hidden");
+    }
+  });
+
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    sessionStorage.removeItem("afz_admin");
+    document.getElementById("dashboardScreen").classList.add("hidden");
+    document.getElementById("loginScreen").classList.remove("hidden");
+  });
+
+  function showDashboard() {
+    document.getElementById("loginScreen").classList.add("hidden");
+    document.getElementById("dashboardScreen").classList.remove("hidden");
+    loadOverview();
+    loadAdminProjects();
+    loadProfile();
+  }
+
+  if (isLoggedIn()) showDashboard();
+
+  // ── Projects storage ───────────────────────────────
+  const SEED = [
+    { id: "p1", title: "Personal Portfolio Website", description: "A fully responsive personal portfolio built with HTML, CSS, and JavaScript featuring smooth animations and dark mode.", image: "", tech: ["HTML", "CSS", "JavaScript"], category: "html", demo: "#" },
+    { id: "p2", title: "To-Do List App", description: "A dynamic to-do list application with local storage persistence, task filtering, and priority management.", image: "", tech: ["JavaScript", "LocalStorage", "CSS"], category: "js", demo: "#" },
+    { id: "p3", title: "E-Commerce UI", description: "A modern e-commerce product page with cart functionality, product gallery, and responsive grid layout.", image: "", tech: ["HTML", "CSS", "JavaScript"], category: "fullstack", demo: "#" }
+  ];
+
+  function getProjects() {
+    const raw = localStorage.getItem("afz_projects");
+    if (!raw) { localStorage.setItem("afz_projects", JSON.stringify(SEED)); return SEED; }
+    return JSON.parse(raw);
+  }
+  function saveProjects(arr) { localStorage.setItem("afz_projects", JSON.stringify(arr)); }
+  function uid() { return "p" + Date.now(); }
+
+  // ── Overview ───────────────────────────────────────
+  function loadOverview() {
+    const projects = getProjects();
+    document.getElementById("statProjects").textContent = projects.length;
+    const list = document.getElementById("recentProjectsList");
+    list.innerHTML = projects.slice(-3).reverse().map(p => `
+      <div class="recent-row">
+        <span>${p.title}</span>
+        <span class="tech-tag">${p.category}</span>
+      </div>
+    `).join("") || "<p style='color:var(--ink3);font-size:14px'>No projects yet.</p>";
+  }
+
+  // ── Admin project list ─────────────────────────────
+  function loadAdminProjects() {
+    const projects = getProjects();
+    const list = document.getElementById("adminProjectsList");
+    const none = document.getElementById("noProjects");
+    const EMOJIS = { html: "🎨", js: "⚡", fullstack: "🚀" };
+
+    if (projects.length === 0) {
+      list.innerHTML = "";
+      none.classList.remove("hidden");
+      return;
+    }
+    none.classList.add("hidden");
+    list.innerHTML = projects.map(p => `
+      <div class="admin-project-row" data-id="${p.id}">
+        <div class="row-thumb">
+          ${p.image ? `<img src="${p.image}" alt="">` : EMOJIS[p.category] || "💻"}
+        </div>
+        <div class="row-info">
+          <div class="row-title">${p.title}</div>
+          <div class="row-tech">${(p.tech || []).join(", ")}</div>
+        </div>
+        <div class="row-actions">
+          <button class="btn-edit" data-id="${p.id}">✏️ Edit</button>
+          <button class="btn-del" data-id="${p.id}">🗑 Delete</button>
+        </div>
+      </div>
+    `).join("");
+
+    list.querySelectorAll(".btn-edit").forEach(btn =>
+      btn.addEventListener("click", () => openEditModal(btn.dataset.id))
+    );
+    list.querySelectorAll(".btn-del").forEach(btn =>
+      btn.addEventListener("click", () => openDeleteConfirm(btn.dataset.id))
+    );
+  }
+
+  // ── Tabs ───────────────────────────────────────────
+  document.querySelectorAll(".sidebar-link").forEach(link => {
+    link.addEventListener("click", e => {
+      e.preventDefault();
+      const tab = link.dataset.tab;
+      document.querySelectorAll(".sidebar-link").forEach(l => l.classList.remove("active"));
+      link.classList.add("active");
+      document.querySelectorAll(".dash-tab").forEach(t => t.classList.add("hidden"));
+      document.getElementById("tab-" + tab).classList.remove("hidden");
+      document.getElementById("dashTitle").textContent =
+        { overview: "Overview", projects: "Projects", profile: "Profile" }[tab];
+      if (tab === "overview") loadOverview();
+      closeSidebar();
+    });
+  });
+
+  // ── Sidebar mobile ─────────────────────────────────
+  function closeSidebar() { document.getElementById("sidebar").classList.remove("open"); }
+  document.getElementById("topbarBurger").addEventListener("click", () =>
+    document.getElementById("sidebar").classList.toggle("open")
+  );
+  document.getElementById("sidebarClose").addEventListener("click", closeSidebar);
+
+  // ── Modal: Add ─────────────────────────────────────
+  const modal = document.getElementById("projectModal");
+  document.getElementById("openAddModal").addEventListener("click", () => {
+    document.getElementById("modalTitle").textContent = "Add Project";
+    document.getElementById("projectForm").reset();
+    document.getElementById("pId").value = "";
+    modal.classList.remove("hidden");
+  });
+  document.getElementById("modalClose").addEventListener("click", () => modal.classList.add("hidden"));
+  document.getElementById("cancelModal").addEventListener("click", () => modal.classList.add("hidden"));
+  modal.addEventListener("click", e => { if (e.target === modal) modal.classList.add("hidden"); });
+
+  // ── Modal: Edit ────────────────────────────────────
+  function openEditModal(id) {
+    const p = getProjects().find(x => x.id === id);
+    if (!p) return;
+    document.getElementById("modalTitle").textContent = "Edit Project";
+    document.getElementById("pId").value = p.id;
+    document.getElementById("pProjTitle").value = p.title;
+    document.getElementById("pDesc").value = p.description;
+    document.getElementById("pImg").value = p.image || "";
+    document.getElementById("pTech").value = (p.tech || []).join(", ");
+    document.getElementById("pCat").value = p.category || "html";
+    document.getElementById("pDemo").value = p.demo || "";
+    modal.classList.remove("hidden");
+  }
+
+  // ── Save project ───────────────────────────────────
+  document.getElementById("projectForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const title = document.getElementById("pProjTitle").value.trim();
+    const desc = document.getElementById("pDesc").value.trim();
+    let valid = true;
+
+    document.getElementById("projTitleError").textContent =
+      !title ? (valid = false, "Title is required.") : "";
+    document.getElementById("projDescError").textContent =
+      !desc ? (valid = false, "Description is required.") : "";
+    if (!valid) return;
+
+    const id = document.getElementById("pId").value;
+    const project = {
+      id: id || uid(),
+      title,
+      description: desc,
+      image: document.getElementById("pImg").value.trim(),
+      tech: document.getElementById("pTech").value.split(",").map(t => t.trim()).filter(Boolean),
+      category: document.getElementById("pCat").value,
+      demo: document.getElementById("pDemo").value.trim() || "#"
+    };
+
+    const projects = getProjects();
+    if (id) {
+      const idx = projects.findIndex(x => x.id === id);
+      if (idx !== -1) projects[idx] = project;
+    } else {
+      projects.push(project);
+    }
+    saveProjects(projects);
+    modal.classList.add("hidden");
+    loadAdminProjects();
+    loadOverview();
+  });
+
+  // ── Delete confirm ─────────────────────────────────
+  let pendingDeleteId = null;
+  const deleteConfirm = document.getElementById("deleteConfirm");
+
+  function openDeleteConfirm(id) {
+    pendingDeleteId = id;
+    deleteConfirm.classList.remove("hidden");
+  }
+  document.getElementById("cancelDelete").addEventListener("click", () => {
+    deleteConfirm.classList.add("hidden");
+    pendingDeleteId = null;
+  });
+  document.getElementById("confirmDelete").addEventListener("click", () => {
+    if (pendingDeleteId) {
+      const projects = getProjects().filter(p => p.id !== pendingDeleteId);
+      saveProjects(projects);
+      loadAdminProjects();
+      loadOverview();
+    }
+    deleteConfirm.classList.add("hidden");
+    pendingDeleteId = null;
+  });
+
+  // ── Profile ───────────────────────────────────────
+  const DEFAULT_PROFILE = {
+    name: "Arouqaibi Fatima Zahra",
+    title: "Student & Web Developer",
+    bio: "Passionate web development student from Morocco, dedicated to creating clean and elegant digital experiences.",
+    country: "Morocco",
+    email: "fatima@example.com"
+  };
+
+  function getProfile() {
+    const raw = localStorage.getItem("afz_profile");
+    return raw ? JSON.parse(raw) : DEFAULT_PROFILE;
+  }
+
+  function loadProfile() {
+    const p = getProfile();
+    document.getElementById("pName").value = p.name || "";
+    document.getElementById("pTitle").value = p.title || "";
+    document.getElementById("pBio").value = p.bio || "";
+    document.getElementById("pCountry").value = p.country || "";
+    document.getElementById("pEmail").value = p.email || "";
+  }
+
+  document.getElementById("profileForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const profile = {
+      name: document.getElementById("pName").value.trim(),
+      title: document.getElementById("pTitle").value.trim(),
+      bio: document.getElementById("pBio").value.trim(),
+      country: document.getElementById("pCountry").value.trim(),
+      email: document.getElementById("pEmail").value.trim()
+    };
+    localStorage.setItem("afz_profile", JSON.stringify(profile));
+    const saved = document.getElementById("profileSaved");
+    saved.classList.remove("hidden");
+    setTimeout(() => saved.classList.add("hidden"), 3000);
+  });
+}
+
+// ── Init ───────────────────────────────────────────
+renderProjects();

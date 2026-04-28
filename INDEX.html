@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arouqaibi Fatima Zahra — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#hero">AFZ</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#" class="nav-admin" id="adminLink">Admin</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button id="themeToggle" aria-label="Toggle dark mode">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+        <button class="nav-burger" id="burger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <ul class="nav-mobile" id="mobileMenu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#" id="adminLinkMobile">Admin</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-eyebrow reveal">✦ Based in Morocco</span>
+      <h1 class="hero-name reveal">
+        Arouqaibi<br /><em>Fatima Zahra</em>
+      </h1>
+      <p class="hero-title reveal">Student &amp; Web Developer</p>
+      <p class="hero-intro reveal">
+        Crafting modern, elegant web experiences with a passion for<br class="br-desktop" />
+        clean code, thoughtful design, and continuous learning.
+      </p>
+      <div class="hero-cta reveal">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+      <div class="hero-langs reveal">
+        <span>🇲🇦 Arabic — Native</span>
+        <span>🇫🇷 French — Intermediate</span>
+        <span>🇬🇧 English — Intermediate</span>
+      </div>
+    </div>
+    <div class="hero-avatar reveal">
+      <div class="avatar-frame">
+        <div class="avatar-placeholder">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="45" r="22" fill="currentColor" opacity="0.25"/>
+            <ellipse cx="60" cy="95" rx="35" ry="22" fill="currentColor" opacity="0.2"/>
+          </svg>
+          <span>AFZ</span>
+        </div>
+      </div>
+      <div class="avatar-badge">Web Dev</div>
+    </div>
+    <a href="#about" class="scroll-hint" aria-label="Scroll down">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">01 — About</span>
+        <h2>Who I Am</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm <strong>Fatima Zahra Arouqaibi</strong>, a passionate web development student from Morocco. 
+            I believe that great design and clean code are two sides of the same coin — 
+            both are essential to building meaningful digital experiences.
+          </p>
+          <p>
+            My journey into tech started with curiosity and grew into a dedication to mastering 
+            the art of front-end development. I enjoy turning ideas into interactive, 
+            user-centered interfaces while constantly pushing my limits.
+          </p>
+          <p>
+            Beyond coding, I value collaboration, attention to detail, and a growth mindset — 
+            qualities I bring into every project I take on.
+          </p>
+        </div>
+
+        <div class="about-skills">
+          <div class="skills-block">
+            <h3>Technical Skills</h3>
+            <div class="skill-bars">
+              <div class="skill-item">
+                <div class="skill-label"><span>HTML5</span><span>90%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-w="90"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>CSS3</span><span>85%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-w="85"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>JavaScript</span><span>75%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-w="75"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>Responsive Design</span><span>88%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-w="88"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-label"><span>Git / GitHub</span><span>70%</span></div>
+                <div class="skill-bar"><div class="skill-fill" data-w="70"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="skills-block soft">
+            <h3>Soft Skills</h3>
+            <div class="soft-tags">
+              <span>🧠 Problem Solving</span>
+              <span>🤝 Teamwork</span>
+              <span>📐 Attention to Detail</span>
+              <span>⏱ Time Management</span>
+              <span>🌱 Fast Learner</span>
+              <span>💬 Communication</span>
+              <span>🎯 Goal-Oriented</span>
+              <span>🔄 Adaptability</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">02 — Projects</span>
+        <h2>My Work</h2>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="html">HTML/CSS</button>
+        <button class="filter-btn" data-filter="js">JavaScript</button>
+        <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+
+      <div class="projects-empty hidden" id="projectsEmpty">
+        <p>No projects yet — <a href="#" id="adminLinkEmpty">add one from the dashboard</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">03 — Contact</span>
+        <h2>Get in Touch</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>Have a project in mind or just want to say hello? I'd love to hear from you. Fill out the form and I'll get back to you as soon as possible.</p>
+          <ul class="contact-details">
+            <li><span>📍</span> Morocco</li>
+            <li><span>🌐</span> Arabic, French, English</li>
+            <li><span>💻</span> Web Development Student</li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="cName">Full Name</label>
+            <input type="text" id="cName" name="name" placeholder="Your name" autocomplete="name" />
+            <span class="form-error" id="nameError"></span>
+          </div>
+          <div class="form-group">
+            <label for="cEmail">Email Address</label>
+            <input type="email" id="cEmail" name="email" placeholder="your@email.com" autocomplete="email" />
+            <span class="form-error" id="emailError"></span>
+          </div>
+          <div class="form-group">
+            <label for="cMsg">Message</label>
+            <textarea id="cMsg" name="message" rows="5" placeholder="Write your message here…"></textarea>
+            <span class="form-error" id="msgError"></span>
+          </div>
+          <button type="submit" class="btn btn-primary full-width">Send Message ✦</button>
+          <div class="form-success hidden" id="formSuccess">
+            ✅ Message sent! I'll get back to you soon.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-logo">AFZ</span>
+      <p>© 2025 Arouqaibi Fatima Zahra. Crafted with ♥ in Morocco.</p>
+      <div class="footer-links">
+        <a href="#hero">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ADMIN LAYER -->
+  <div id="adminLayer">
+    <div style="position:fixed;top:12px;right:16px;z-index:10001">
+      <button onclick="hideAdminLayer()" style="background:var(--accent);color:#fff;border:none;padding:8px 18px;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-body)">← Back to Portfolio</button>
+    </div>
+    
+    <div id="loginScreen" class="login-screen">
+      <div class="login-card">
+        <div class="login-logo">AFZ</div>
+        <h2>Admin Login</h2>
+        <p class="login-sub">Portfolio Dashboard</p>
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="lUser">Username</label>
+            <input type="text" id="lUser" placeholder="admin" autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="lPass">Password</label>
+            <input type="password" id="lPass" placeholder="••••••••" autocomplete="current-password" />
+          </div>
+          <div class="login-error hidden" id="loginError">❌ Invalid credentials. Try admin / admin123</div>
+          <button type="submit" class="btn btn-primary full-width">Login →</button>
+        </form>
+        <p class="login-hint">Demo credentials: <code>admin</code> / <code>admin123</code></p>
+        <a href="index.html" class="login-back">← Back to portfolio</a>
+      </div>
+    </div>
+
+    <div id="dashboardScreen" class="hidden">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+          <div class="sidebar-logo">AFZ</div>
+          <button class="sidebar-close" id="sidebarClose">✕</button>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="#" class="sidebar-link active" data-tab="overview"><span>📊</span> Overview</a>
+          <a href="#" class="sidebar-link" data-tab="projects"><span>🗂</span> Projects</a>
+          <a href="#" class="sidebar-link" data-tab="profile"><span>👤</span> Profile</a>
+        </nav>
+        <div class="sidebar-footer">
+          <button id="logoutBtn" class="btn btn-outline small">Logout</button>
+          <a href="index.html" class="sidebar-viewsite">View Site ↗</a>
+        </div>
+      </aside>
+
+      <div class="dash-main">
+        <header class="dash-topbar">
+          <button class="topbar-burger" id="topbarBurger">☰</button>
+          <h1 class="dash-title" id="dashTitle">Overview</h1>
+          <div class="topbar-right">
+            <button id="adminThemeToggle">☀️</button>
+            <span class="topbar-user">Fatima Zahra</span>
+          </div>
+        </header>
+
+        <section class="dash-tab active" id="tab-overview">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-icon">🗂</span>
+              <div>
+                <div class="stat-num" id="statProjects">0</div>
+                <div class="stat-label">Total Projects</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">🌐</span>
+              <div><div class="stat-num">3</div><div class="stat-label">Languages</div></div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">⚡</span>
+              <div><div class="stat-num">5</div><div class="stat-label">Tech Skills</div></div>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">📍</span>
+              <div><div class="stat-num">Morocco</div><div class="stat-label">Location</div></div>
+            </div>
+          </div>
+          <div class="overview-recent">
+            <h3>Recent Projects</h3>
+            <div id="recentProjectsList"></div>
+          </div>
+        </section>
+
+        <section class="dash-tab hidden" id="tab-projects">
+          <div class="tab-actions">
+            <h2>Manage Projects</h2>
+            <button class="btn btn-primary" id="openAddModal">+ Add Project</button>
+          </div>
+          <div class="admin-projects-list" id="adminProjectsList"></div>
+          <div class="hidden" id="noProjects"><p>No projects yet. Add your first one!</p></div>
+        </section>
+
+        <section class="dash-tab hidden" id="tab-profile">
+          <h2>Edit Profile Info</h2>
+          <form id="profileForm" class="profile-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="pName" />
+              </div>
+              <div class="form-group">
+                <label>Title / Role</label>
+                <input type="text" id="pTitle" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Short Bio</label>
+              <textarea id="pBio" rows="4"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Country</label>
+                <input type="text" id="pCountry" />
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="pEmail" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <span class="save-success hidden" id="profileSaved">✅ Saved!</span>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="projectModal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modalTitle">Add Project</h3>
+          <button class="modal-close" id="modalClose">✕</button>
+        </div>
+        <form id="projectForm" novalidate>
+          <input type="hidden" id="pId" />
+          <div class="form-group">
+            <label>Project Title *</label>
+            <input type="text" id="pProjTitle" placeholder="My Awesome Project" />
+            <span class="form-error" id="projTitleError"></span>
+          </div>
+          <div class="form-group">
+            <label>Description *</label>
+            <textarea id="pDesc" rows="3" placeholder="Brief description of your project…"></textarea>
+            <span class="form-error" id="projDescError"></span>
+          </div>
+          <div class="form-group">
+            <label>Image URL</label>
+            <input type="url" id="pImg" placeholder="https://via.placeholder.com/400x250" />
+          </div>
+          <div class="form-group">
+            <label>Technologies (comma-separated)</label>
+            <input type="text" id="pTech" placeholder="HTML, CSS, JavaScript" />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="pCat">
+              <option value="html">HTML/CSS</option>
+              <option value="js">JavaScript</option>
+              <option value="fullstack">Full Stack</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Live Demo URL</label>
+            <input type="url" id="pDemo" placeholder="https://…" />
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" id="cancelModal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveProjectBtn">Save Project</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-overlay hidden" id="deleteConfirm">
+      <div class="modal-card small">
+        <h3>Delete Project?</h3>
+        <p>This action cannot be undone.</p>
+        <div class="modal-actions">
+          <button class="btn btn-outline" id="cancelDelete">Cancel</button>
+          <button class="btn btn-danger" id="confirmDelete">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="java.SCRIP"></script>
+</body>
+</html>
+            <textarea placeholder="Your Message"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+</body>
+</html>
